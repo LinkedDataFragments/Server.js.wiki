@@ -1,6 +1,6 @@
 The Linked Data Fragments server supports the [Memento Protocol](http://mementoweb.org/about/). If your Linked Data source evolve over time and has multiple versions, Memento makes it straightforward to access and query across the various versions.
 
-For example, the [Memento DbPedia LDF Server](http://fragments.mementodepot.org/) supports about 10 versions of DbPedia starting from 2007. A Memento Client like [Memento for Chrome](http://bit.ly/memento-for-chrome) can be used to navigate the versions in a browser. The command line utility, cUrl, can also be used to see Memento in action. The following example queries the Memento LDF TimeGate to retrieve a Memento of the English DbPedia page around 15 March 2015.
+For example, the [Memento DbPedia LDF Server](http://fragments.mementodepot.org/) supports about 10 versions of DBpedia starting from 2007. A Memento Client like [Memento for Chrome](http://bit.ly/memento-for-chrome) can be used to navigate the versions in a browser. The command line utility, cUrl, can also be used to see Memento in action. The following example queries the Memento LDF TimeGate to retrieve a Memento of the English DBpedia page around 15 March 2015.
 
 ```Bash
 $ curl -IL -H "Accept-Datetime: Wed, 15 Apr 2015 00:00:00 GMT" http://dbpedia.mementodepot.org/timegate/http://dbpedia.org/page/English
@@ -23,7 +23,7 @@ To enable Memento support, a new section called `timegates` must be added to the
 
 The `timegates` section lists all the versions, called memento, of a data source. The LDF server uses this information to connect a particular data source with its versions, and also to build the appropriate Memento URL for the versions.
 
-For example, the `timegates` section below shows 2 versions of DbPedia:
+For example, the `timegates` section below shows 2 versions of DBpedia:
 ```json
 "timegates": {
   "baseURL": "/timegate/",
