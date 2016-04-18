@@ -21,7 +21,7 @@ Memento-Datetime: Wed, 15 Apr 2015 00:00:00 GMT
 ## Memento configuration
 To enable Memento support, a new section called `timegates` must be added to the `config.json` file along with information about the versions in the `datasources` section. 
 
-The `timegates` section lists all the versions, called memento, of a data source. The LDF server uses this information to connect a particular data source with its versions, and also to build the appropriate Memento URL for the versions.
+The `timegates` section lists all the versions, called memento, of a data source. The LDF server uses this information to connect a particular data source with its versions, and also to build the appropriate Memento URL for the versions. The parameter `originalBaseURL` helps set the original url for the dataset.
 
 For example, the `timegates` section below shows 2 versions of DBpedia:
 ```json
@@ -29,6 +29,7 @@ For example, the `timegates` section below shows 2 versions of DBpedia:
   "baseURL": "/timegate/",
   "mementos": {
     "dbpedia": {
+      "originalBaseURL": "http://original_base_url",
       "versions": [
         "dbpedia_2015",
         "dbpedia_2014"
