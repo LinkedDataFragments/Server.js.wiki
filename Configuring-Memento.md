@@ -70,7 +70,7 @@ For example, the `timegates` section below links 2 versions `dbpedia_2014` and `
 }
 ```
 
-If the Original Resource is hosted externally, you can specify the `originalBaseURL` to reconstruct its URL.
+In case the Original Resource is hosted externally, you can specify the `originalBaseURL` to reconstruct its URL.
 If `originalBaseURL` is not set, the URL is automatically constructed from the server's baseURL and the specified datasource.
 
 ```json
