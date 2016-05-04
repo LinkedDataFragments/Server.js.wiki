@@ -52,7 +52,7 @@ For example, the following datasource named `dbpedia` is the current version or 
 ### Add a timegate
 To connect an Original Resource to its Mementos, you need to configure a Timegate.
 Therefore, add a new section called `timegates`. 
-This section contains a subsection `mementos`, which lists all the versions (aka Mementos) per datasource. The LDF server uses this information to connect a particular datasource with its versions, and also to build the appropriate Memento URL for the versions.
+This section contains a subsection `mementos`, which lists all the versions (aka Mementos) per datasource. The LDF server uses this information to connect a particular datasource with its versions, and also to build the appropriate Memento URL.
 The route where the Timegates are located can be customised by setting `baseURL`.
 
 For example, the `timegates` section below links 2 versions `dbpedia_2014` and `dbpedia_2015` with the datasource `dbpedia`:
@@ -71,6 +71,7 @@ For example, the `timegates` section below links 2 versions `dbpedia_2014` and `
 ```
 
 If the Original Resource is hosted externally, you can specify the `originalBaseURL` to reconstruct its URL.
+If `originalBaseURL` is not set, the URL is automatically constructed from the server's baseURL and the specified datasource.
 
 ```json
 "timegates": {
