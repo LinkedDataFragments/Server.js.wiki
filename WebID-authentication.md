@@ -14,7 +14,7 @@ To secure your server using HTTPS, you need certificates. To generate these, use
 
 Alternatively, you could also generate the certificates manually, as follows:
 
-1. Create the CA certificate
+#### Create the CA certificate
 
 You'll need a Root Certificate Authority (private key) to sign the certificates of trusted clients.
 
