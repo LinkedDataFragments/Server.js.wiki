@@ -23,7 +23,7 @@ Then create a config file sand link it from the installation directory:
     $ vim /etc/ldf/config.json
     $ ln -s /etc/ldf/config.json config.json
 
-The server can then be tested:
+Local files should better be referred to by absolute path. The server can then be tested:
 
     $ ./bin/ldf-server config.json
 
@@ -42,7 +42,7 @@ After=network.target
 [Service]
 Type=simple
 User=ldf
-ExecStart=/usr/bin/node /srv/ldf/bin/ldf-server /srv/ldf/config.json
+ExecStart=/usr/bin/node /srv/ldf/bin/ldf-server /etc/ldf/config.json
 Restart=on-failure
 
 [Install]
