@@ -1,8 +1,10 @@
-A LDF server can be set up this way at Ubuntu 16.04 LTS. Some choices are opiniated.
+''A LDF server can be set up this way at Ubuntu 16.04 LTS. Some choices are opiniated.''
 
-First create a user account and home directory (I prefer to run services as distinct user, this is not required).
+First create a user account, home directory, and config directory:
 
     $ sudo adduser --disabled-password --home /srv/ldf ldf
+    $ sudo mkdir /etc/ldf
+    $ sudo chown ldf:ldf /etc/ldf
 
 Then login as the new user and install Server.js in its home directory `/srv/ldf/`
 
@@ -16,7 +18,10 @@ Then install dependencies:
 
     $ HOME=/srv/ldf npm install
 
-Then create a config file `/srv/ldf/config.json`. Configuration may also be placed at another location, e.g. `/etc/ldf/config.json` to separate executables and configuration.
+Then create a config file sand link it from the installation directory:
+
+    $ vim /etc/ldf/config.json
+    $ ln -s /etc/ldf/config.json config.json
 
 The server can then be tested:
 
@@ -54,7 +59,7 @@ If everything works fine, enable the service to be started after booting:
 
     $ sudo systemctl enable ldf
 
-I have not configured logging, this should go to `/var/log/ldf/`. For `README.md` the contents of `/lib/systemd/system/ldf.service` may be enough documentation.
+Configuration of logging with systemctl requires https://github.com/LinkedDataFragments/Server.js/pull/70
 
 
 
