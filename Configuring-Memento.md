@@ -89,7 +89,30 @@ If `originalBaseURL` is not set, the URL is automatically constructed from the s
 ```
 
 ## Example: DBpedia TPF archive
-The [Memento DBpedia LDF Server](http://fragments.mementodepot.org/) supports about 10 versions of DBpedia starting from 2007. A Memento Client like [Memento for Chrome](http://bit.ly/memento-for-chrome) can be used to navigate the versions in a browser. The command line utility, cUrl, can also be used to see Memento in action. The following example queries the Memento LDF TimeGate to retrieve a Memento of the English DBpedia page around 15 March 2015.
+The [Memento DBpedia LDF Server](http://fragments.mementodepot.org/) supports about 10 versions of DBpedia starting from 2007. A Memento Client like [Memento for Chrome](http://bit.ly/memento-for-chrome) can be used to navigate the versions in a browser. The command line utility, cUrl, can also be used to see Memento in action. 
+
+```Bash
+$ curl -iL -H "Accept: text/turtle; Accept-Datetime: Wed, 15 Apr 2013 00:00:00 GMT" http://fragments.mementodepot.org/timegate/dbpedia?subject=http%3A%2F%2Fdbpedia.org%2Fresource%2FEnglish
+
+HTTP/1.1 200 OK
+Content-Type: text/turtle;charset=utf-8
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Headers: Accept-Datetime
+Access-Control-Expose-Headers: Content-Location,Link,Memento-Datetime
+Link: <http://fragments.dbpedia.org/en?subject=http%3A%2F%2Fdbpedia.org%2Fresource%2FEnglish>;rel=original, <http://fragments.mementodepot.org/timegate/dbpedia?subject=http%3A%2F%2Fdbpedia.org%2Fresource%2FEnglish>;rel=timegate
+Vary: Accept, Accept-Datetime
+Content-Location: http://fragments.mementodepot.org/dbpedia_201510?subject=http%3A%2F%2Fdbpedia.org%2Fresource%2FEnglish
+Memento-Datetime: Thu, 01 Oct 2015 00:00:00 GMT
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+...
+```
+
+Note that due to a CORS issue, the timegate returns [200 style negotiation](https://tools.ietf.org/html/rfc7089#page-19) instead of the preferred 302 style. 
+
+Through the additional service http://dbpedia.mementodepot.org/, we also continue to support DBpedia subject pages.
+The following example queries the Memento LDF TimeGate to retrieve a Memento of the English DBpedia page around 15 March 2015.
 
 ```Bash
 $ curl -IL -H "Accept-Datetime: Wed, 15 Apr 2015 00:00:00 GMT" http://dbpedia.mementodepot.org/timegate/http://dbpedia.org/page/English
