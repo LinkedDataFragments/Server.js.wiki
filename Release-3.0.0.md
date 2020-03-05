@@ -11,6 +11,26 @@ Each of these modules contain a specific feature, for example the module [`@ldf/
 Using these modules, people can configure their own server, containing only the features they need/want.
 For people that want to just use the server like they did before, [`@ldf/server`](https://github.com/LinkedDataFragments/Server.js/tree/master/packages/server) has been created to contain all default features that you would expect in an LDF server, such as support for different kinds of datasources that are exposed via a TPF/QPF interface.
 
+## Migration from 2.x.x
+
+### 1. Updating npm package
+
+```
+npm uninstall -g ldf-server
+npm install -g ldf-server
+```
+
+### 2. Upgrading config file
+
+This can either be done manually,
+or by invoking the `ldf-server-migrate-config-3x` tool on an existing config file.
+
+```
+ldf-server-migrate-config-3x my-config.json
+```
+
+Invoking this command will update the file, and create a `my-config.back.json` backup file containing the pre-3.x.x format.
+
 ## Breaking Changes
 
 ### 1. `ldf-server` to `@ldf/server`
@@ -205,23 +225,3 @@ More details on how each module can be configured can be found in the [README of
 JSON-LD allows more flexibility in how and where these config files can be used, as they now become valid RDF.
 Additionally, they are required for the new [Components.js](https://github.com/LinkedSoftwareDependencies/Components.js/) dependency injection framework.
 If you don't like JSON-LD, your config files can also be written in other RDF formats, such as Turtle.
-
-## Migration from 2.x.x
-
-### 1. Updating npm package
-
-```
-npm uninstall -g ldf-server
-npm install -g ldf-server
-```
-
-### 2. Upgrading config file
-
-This can either be done manually,
-or by invoking the `ldf-server-migrate-config-3x` tool on an existing config file.
-
-```
-ldf-server-migrate-config-3x my-config.json
-```
-
-Invoking this command will update the file, and create a `my-config.back.json` backup file containing the pre-3.x.x format.
