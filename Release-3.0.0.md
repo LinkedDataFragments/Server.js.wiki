@@ -207,3 +207,21 @@ Additionally, they are required for the new [Components.js](https://github.com/L
 If you don't like JSON-LD, your config files can also be written in other RDF formats, such as Turtle.
 
 ## Migration from 2.x.x
+
+### 1. Updating npm package
+
+```
+npm uninstall -g ldf-server
+npm install -g ldf-server
+```
+
+### 2. Upgrading config file
+
+This can either be done manually,
+or by invoking the `ldf-server-migrate-config-3x` tool on an existing config file.
+
+```
+ldf-server-migrate-config-3x my-config.json
+```
+
+Invoking this command will update the file, and create a `my-config.back.json` backup file containing the pre-3.x.x format.
