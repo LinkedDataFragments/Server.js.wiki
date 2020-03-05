@@ -26,10 +26,14 @@ This can either be done manually,
 or by invoking the `ldf-server-migrate-config-3x` tool on an existing config file.
 
 ```
-ldf-server-migrate-config-3x my-config.json
+ldf-server-migrate-config-3x my-config.json # Simulate conversion
 ```
 
-Invoking this command will update the file, and create a `my-config.back.json` backup file containing the pre-3.x.x format.
+```
+ldf-server-migrate-config-3x my-config.json --apply # Convert and update file
+```
+
+Invoking this command in apply-mode, it will update the file, and create a `my-config.json.back` backup file containing the pre-3.x.x format.
 
 ## Breaking Changes
 
