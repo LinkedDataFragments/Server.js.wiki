@@ -17,7 +17,7 @@ For people that want to just use the server like they did before, [`@ldf/server`
 
 ```
 npm uninstall -g ldf-server
-npm install -g ldf-server
+npm install -g @ldf/server
 ```
 
 ### 2. Upgrading config file
