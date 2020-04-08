@@ -1,3 +1,5 @@
+**This documentation is based on LDF Server 2.x.x. Please refer to [`@ldf/feature-memento`](https://github.com/LinkedDataFragments/Server.js/tree/master/packages/feature-memento) for updated documentation for the latest LDF server version.**
+
 The Linked Data Fragments server supports the [Memento Protocol](http://mementoweb.org/about/). If your Linked Data source evolve over time and has multiple versions, it makes access and query across the various versions straightforward. To enable the [Memento Protocol](http://mementoweb.org/about/), follow the guide below. 
 
 ## Add Memento datasources
@@ -7,29 +9,41 @@ This is done by adding a `memento` property to any datasource in your config fil
 For example, the datasources `dbpedia_2015` and `dbpedia_2014` are mementos of DBpedia valid in 2014 and 2015:
 
 ```json
-"datasources": {
-  "dbpedia_2015": {
-    "title":       "DBpedia v2015",
-    "description": "DBpedia v2015 with an HDT back-end",
-    "type":        "HdtDatasource",
-    "settings":    {
-      "file": "/data1/dbpedia/cdata_2015.hdt"
+  "datasources": [
+    {
+      "@id": "ex:dbpedia_2015",
+      "@type": "HdtDatasource",
+      "datasourceTitle": "DBpedia v2015",
+      "description": "DBpedia v2015 with an HDT back-end",
+      "datasourcePath": "dbpedia_2015",
+      "hdtFile": "/data1/dbpedia/cdata_2015.hdt"
     },
-    "memento": {
-      "interval": ["2014-09-14T11:59:59Z", "2015-04-15T00:00:00Z"]
+    {
+      "@id": "ex:dbpedia_2014",
+      "@type": "HdtDatasource",
+      "datasourceTitle": "DBpedia v2014",
+      "description": "DBpedia v2014 with an HDT back-end",
+      "datasourcePath": "dbpedia_2014",
+      "hdtFile": "/data1/dbpedia/cdata_2014.hdt"
     }
-  },
-  "dbpedia_2014": {
-    "title":       "DBpedia v2014",
-    "description": "DBpedia v2014 with an HDT back-end",
-    "type":        "HdtDatasource",
-    "settings":    {
-      "file": "/data1/dbpedia/cdata_2014.hdt"
-    },
-    "memento": {
-      "interval": ["2013-06-15T11:59:59Z", "2014-09-15T00:00:00Z"]
+  ],
+
+  "mementos": [
+    {
+      "versions": [
+        {
+          "mementoDatasource": "ex:dbpedia_2015",
+          "versionStart": "2014-09-14T11:59:59Z",
+          "versionEnd": "2015-04-15T00:00:00Z"
+        },
+        {
+          "mementoDatasource": "ex:dbpedia_2014",
+          "versionStart": "2013-06-15T11:59:59Z",
+          "versionEnd": "2014-09-15T00:00:00Z"
+        }
+      ]
     }
-  }
+  ]
 ```
 
 ## Add an Original Resource
@@ -70,8 +84,8 @@ For example, the `timegates` section below links 2 versions `dbpedia_2014` and `
 }
 ```
 
-In case the Original Resource is hosted externally, you can specify the `originalBaseURL` to reconstruct its URL.
-If `originalBaseURL` is not set, the URL is automatically constructed from the server's baseURL and the specified datasource.
+In case the Original Resource is hosted externally, you can specify the `mementoBaseURL` to reconstruct its URL.
+If `mementoBaseURL` is not set, the URL is automatically constructed from the server's baseURL and the specified datasource.
 
 ```json
 "timegates": {
