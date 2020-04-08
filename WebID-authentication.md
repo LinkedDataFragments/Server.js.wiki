@@ -76,13 +76,9 @@ The server can be easily configured to use HTTPS in combination with WebID like 
 ```json
 {
   "protocol": "https",
-  "ssl": {
-    "keys" : {
-      "key": "keys/certs/server/my-server.key.pem",
-      "ca": ["keys/certs/server/my-root-ca.crt.pem"],
-      "cert": "keys/certs/server/my-server.crt.pem"
-    }
-  }
+  "sslKey": "keys/certs/server/my-server.key.pem",
+  "sslCa": ["keys/certs/server/my-root-ca.crt.pem"],
+  "sslCert": "keys/certs/server/my-server.crt.pem"
 }  
 ```
 
